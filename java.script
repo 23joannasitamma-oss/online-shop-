@@ -1,0 +1,104 @@
+document.addEventListener('DOMContentLoaded', () => {
+    const menuToggle = document.querySelector('.menu-toggle');
+    const navLinks = document.querySelector('.nav-links');
+    const chartIconMobile = document.querySelector('.chart-icon-mobile');
+    const body = document.body;
+
+    // Fungsionalitas Menu Mobile
+    if (menuToggle) {
+        menuToggle.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            // Ganti ikon menu
+            const icon = menuToggle.querySelector('i');
+            if (navLinks.classList.contains('active')) {
+                icon.classList.remove('fa-bars');
+                icon.classList.add('fa-times'); // Ikon X untuk menutup
+            } else {
+                icon.classList.remove('fa-times');
+                icon.classList.add('fa-bars');
+            }
+        });
+
+        // Tutup menu saat link diklik (untuk navigasi di mobile)
+        navLinks.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                // Hanya tutup jika bukan button Chart
+                if (!link.classList.contains('chart-btn')) {
+                    navLinks.classList.remove('active');
+                    menuToggle.querySelector('i').classList.remove('fa-times');
+                    menuToggle.querySelector('i').classList.add('fa-bars');
+                }
+            });
+        });
+    }
+
+
+    // Fungsionalitas Animasi On Scroll
+    const animateElements = document.querySelectorAll('[class*="animate-"]');
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                // Hapus kelas CSS yang menahan tampilan (opacity: 0)
+                // CSS sudah menangani animasi dengan 'forwards'
+                // Kita hanya perlu memastikan elemen itu terlihat
+                // Namun, untuk animasi yang lebih kompleks, kita bisa tambahkan kelas 'animated' di sini
+                
+                // Contoh: memastikan elemen terlihat
+                // entry.target.style.opacity = '1';
+                // Jika ingin hanya menganimasikan sekali, hapus observer
+                // observer.unobserve(entry.target);
+            }
+        });
+    }, {
+        threshold: 0.1 // Mulai animasi ketika 10% elemen terlihat
+    });
+
+    animateElements.forEach(element => {
+        // Observer hanya untuk elemen yang tidak di Hero (agar Hero langsung muncul)
+        if (!element.closest('.hero')) {
+             observer.observe(element);
+        } else {
+            // Untuk Hero, langsung tampilkan dengan penundaan
+            element.style.opacity = '1';
+        }
+    });
+
+    // Fungsionalitas Q&A (Toggle Answer)
+    const qnaItems = document.querySelectorAll('.qna-item');
+    qnaItems.forEach(item => {
+        const question = item.querySelector('.question');
+        const answer = item.querySelector('.answer');
+        
+        // Sembunyikan semua jawaban secara default (opsional, bisa juga di CSS)
+        // answer.style.display = 'none'; 
+
+        question.addEventListener('click', () => {
+            // Toggle display answer
+            if (answer.style.display === 'block' || answer.style.display === '') {
+                answer.style.display = 'none';
+            } else {
+                answer.style.display = 'block';
+            }
+        });
+    });
+
+    // Fungsionalitas Button Beli Sekarang
+    const buyButtons = document.querySelectorAll('.buy-btn');
+    buyButtons.forEach(button => {
+        button.addEventListener('click', (e) => {
+            const productId = e.target.getAttribute('data-product-id');
+            alert(`Produk ID: ${productId} telah ditambahkan ke Chart! (Fungsi ini hanya simulasi)`);
+            // Di sini Anda akan menambahkan logika untuk menambah produk ke keranjang belanja (Chart)
+        });
+    });
+
+    // Fungsionalitas Button Chart (simulasi)
+    const chartBtns = document.querySelectorAll('.chart-btn, .chart-icon-mobile');
+    chartBtns.forEach(btn => {
+        btn.addEventListener('click', (e) => {
+            e.preventDefault();
+            alert('Anda telah masuk ke halaman keranjang belanja (Chart)! (Fungsi ini hanya simulasi)');
+        });
+    });
+});

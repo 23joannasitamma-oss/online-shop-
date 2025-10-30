@@ -1,0 +1,512 @@
+/* Variabel Warna */
+:root {
+    --primary-color: pink; /* Merah/Oranye Khas Puma */
+    --secondary-color: #000000; /* Hitam Pekat */
+    --background-dark: #1A1A1A; /* Abu-abu Gelap untuk Background */
+    --text-light: #FFFFFF; /* Putih */
+    --text-muted: #CCCCCC; /* Abu-abu Terang */
+    --accent-light: #FCBF49; /* Kuning/Oranye Terang */
+}
+
+/* Reset Dasar */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: var(--background-dark);
+    color: var(--text-light);
+    line-height: 1.6;
+    scroll-behavior: smooth;
+}
+
+/* Navigasi */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 5%;
+    background-color: var(--secondary-color);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+}
+
+.logo img {
+    height: 40px; /* Sesuaikan ukuran logo */
+    margin-right: 10px;
+    filter: invert(1); /* Untuk logo berwarna cerah agar terlihat di background gelap */
+}
+
+.logo h1 {
+    font-size: 1.5em;
+    color: var(--primary-color);
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+}
+
+.nav-links li {
+    margin-left: 30px;
+}
+
+.nav-links a:not(.chart-btn) {
+    color: var(--text-light);
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.3s ease, border-bottom 0.3s ease;
+    padding-bottom: 5px;
+}
+
+.nav-links a:hover {
+    color: var(--primary-color);
+    border-bottom: 2px solid var(--primary-color);
+}
+
+/* Chart Button */
+.chart-btn, .buy-btn, .cta-btn {
+    background-color: var(--primary-color);
+    color: var(--text-light);
+    padding: 8px 15px;
+    border-radius: 5px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: background-color 0.3s ease, transform 0.2s;
+    border: none;
+    cursor: pointer;
+}
+
+.chart-btn:hover, .buy-btn:hover, .cta-btn:hover {
+    background-color: #b82222; /* Warna merah lebih gelap */
+    transform: scale(1.05);
+}
+
+.nav-icons {
+    display: none; /* Sembunyikan di desktop */
+}
+
+.chart-icon-mobile {
+    color: var(--text-light);
+    font-size: 1.5em;
+    margin-right: 20px;
+    display: none; /* Default hidden, tampil di mobile */
+}
+
+.menu-toggle {
+    font-size: 1.5em;
+    cursor: pointer;
+    display: none; /* Default hidden, tampil di mobile */
+}
+
+/* Hero Section */
+.hero {
+    background: url('images/hero-bg.jpg') no-repeat center center/cover;
+    height: 80vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    position: relative;
+}
+
+.hero::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.6); /* Overlay gelap */
+}
+
+.hero-content {
+    z-index: 10;
+    max-width: 800px;
+    padding: 20px;
+}
+
+.hero-content h2 {
+    font-size: 3.5em;
+    margin-bottom: 15px;
+    color: var(--accent-light);
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
+}
+
+.hero-content p {
+    font-size: 1.2em;
+    margin-bottom: 30px;
+    color: var(--text-muted);
+}
+
+/* Sections Umum */
+.section {
+    padding: 80px 5%;
+    text-align: center;
+}
+
+.section-title {
+    font-size: 2.5em;
+    color: var(--primary-color);
+    margin-bottom: 50px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+/* About Section */
+.about-content {
+    max-width: 800px;
+    margin: 0 auto;
+    text-align: left;
+    background-color: var(--secondary-color);
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+}
+
+.about-content ul {
+    list-style: none;
+    padding-left: 0;
+    margin-top: 20px;
+}
+
+.about-content ul li {
+    padding: 8px 0;
+    border-bottom: 1px solid var(--background-dark);
+}
+
+/* Product Section */
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.product-card {
+    background-color: var(--secondary-color);
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.4);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.product-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 10px 20px rgba(214, 40, 40, 0.3);
+}
+
+.product-card img {
+    width: 100%;
+    height: auto;
+    border-radius: 8px;
+    margin-bottom: 15px;
+}
+
+.product-card h3 {
+    color: var(--accent-light);
+    margin-bottom: 10px;
+}
+
+.product-card .price {
+    font-size: 1.2em;
+    font-weight: bold;
+    color: var(--primary-color);
+    margin-bottom: 15px;
+}
+
+/* Review Section */
+.review-grid {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.review-card {
+    flex: 1;
+    background-color: var(--secondary-color);
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.4);
+    text-align: left;
+    border-left: 5px solid var(--primary-color);
+}
+
+.review-card p {
+    font-style: italic;
+    margin-bottom: 15px;
+}
+
+.review-card .reviewer {
+    font-weight: bold;
+    color: var(--accent-light);
+    text-align: right;
+}
+
+/* Q&A Section */
+.qna-list {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.qna-item {
+    background-color: var(--secondary-color);
+    padding: 20px;
+    margin-bottom: 15px;
+    border-radius: 8px;
+    text-align: left;
+    transition: background-color 0.3s;
+}
+
+.qna-item:hover {
+    background-color: #2c2c2c;
+}
+
+.qna-item .question {
+    color: var(--primary-color);
+    cursor: pointer;
+    margin-bottom: 10px;
+}
+
+.qna-item .answer {
+    color: var(--text-muted);
+    /* Gunakan JS untuk menampilkan/menyembunyikan */
+    display: block; 
+}
+
+/* Contact Section */
+.contact-form {
+    max-width: 600px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    text-align: left;
+    padding: 20px;
+    background-color: var(--secondary-color);
+    border-radius: 10px;
+}
+
+.contact-form input,
+.contact-form textarea {
+    padding: 12px;
+    border: 1px solid #333;
+    border-radius: 5px;
+    background-color: #333;
+    color: var(--text-light);
+    font-size: 1em;
+}
+
+.contact-form textarea {
+    resize: vertical;
+    min-height: 150px;
+}
+
+/* Footer */
+footer {
+    background-color: var(--secondary-color);
+    color: var(--text-muted);
+    text-align: center;
+    padding: 30px 5%;
+}
+
+.social-icons {
+    margin-top: 15px;
+}
+
+.social-icons a {
+    color: var(--text-light);
+    font-size: 1.5em;
+    margin: 0 10px;
+    transition: color 0.3s ease;
+}
+
+.social-icons a:hover {
+    color: var(--primary-color);
+}
+
+/* Button Buy Now Mobile (Fixed Bottom) */
+.mobile-buy-now-btn {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    text-align: center;
+    padding: 15px;
+    background-color: var(--primary-color);
+    color: var(--text-light);
+    text-decoration: none;
+    font-size: 1.2em;
+    font-weight: bold;
+    z-index: 999;
+    display: none; /* Sembunyikan di desktop */
+    box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.5);
+    animation: pulse 1.5s infinite; /* Animasi menarik */
+}
+
+/* Animasi Dasar (Keyframes) */
+@keyframes pulse {
+    0% {
+        box-shadow: 0 0 0 0 rgba(214, 40, 40, 0.7);
+    }
+    70% {
+        box-shadow: 0 0 0 10px rgba(214, 40, 40, 0);
+    }
+    100% {
+        box-shadow: 0 0 0 0 rgba(214, 40, 40, 0);
+    }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes slideInFromLeft {
+    from { opacity: 0; transform: translateX(-50px); }
+    to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes scaleIn {
+    from { opacity: 0; transform: scale(0.8); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Kelas Animasi */
+.animate-in {
+    opacity: 0;
+    animation: fadeIn 1s ease-out forwards;
+}
+
+.animate-in.delay-1 { animation-delay: 0.3s; }
+.animate-in.delay-2 { animation-delay: 0.6s; }
+
+.animate-fade-up {
+    opacity: 0;
+    animation: fadeUp 1s ease-out forwards;
+}
+.animate-fade-up.delay-1 { animation-delay: 0.3s; }
+
+.animate-fade-left {
+    opacity: 0;
+    animation: slideInFromLeft 1s ease-out forwards;
+}
+.animate-fade-left.delay-1 { animation-delay: 0.3s; }
+
+.animate-fade-right {
+    opacity: 0;
+    animation: slideInFromLeft 1s ease-out forwards;
+    animation-name: slideInFromRight; /* Buat keyframes baru di JS atau tambahkan */
+}
+
+.animate-scale-in {
+    opacity: 0;
+    animation: scaleIn 0.8s ease-out forwards;
+}
+.animate-scale-in.delay-1 { animation-delay: 0.2s; }
+
+/* Media Queries untuk Responsif */
+@media (max-width: 768px) {
+    /* Navbar Mobile */
+    .nav-links {
+        display: none; /* Sembunyikan di mobile */
+        flex-direction: column;
+        width: 100%;
+        position: absolute;
+        top: 70px; /* Di bawah navbar */
+        left: 0;
+        background-color: var(--secondary-color);
+        padding: 20px 0;
+        border-top: 1px solid #333;
+    }
+    
+    .nav-links.active {
+        display: flex; /* Tampilkan saat aktif */
+    }
+
+    .nav-links li {
+        margin: 10px 0;
+        text-align: center;
+    }
+
+    .chart-btn {
+        display: none; /* Sembunyikan Chart Button di menu mobile, pakai icon di navbar */
+    }
+
+    .nav-icons {
+        display: flex;
+        align-items: center;
+    }
+
+    .menu-toggle {
+        display: block; /* Tampilkan Menu Toggle */
+        margin-left: 20px;
+    }
+
+    .chart-icon-mobile {
+        display: block; /* Tampilkan Chart Icon di mobile */
+    }
+
+    /* Hero Mobile */
+    .hero {
+        height: 50vh;
+    }
+    
+    .hero-content h2 {
+        font-size: 2.5em;
+    }
+
+    .hero-content p {
+        font-size: 1em;
+    }
+
+    /* Sections Mobile */
+    .section {
+        padding: 50px 5%;
+    }
+    
+    .section-title {
+        font-size: 2em;
+    }
+
+    .review-grid {
+        flex-direction: column;
+    }
+
+    /* Buy Now Mobile Button */
+    .mobile-buy-now-btn {
+        display: flex; /* Tampilkan di mobile */
+        justify-content: center;
+        align-items: center;
+    }
+
+    .mobile-buy-now-btn i {
+        margin-right: 10px;
+    }
+
+    /* Tambahkan padding di bawah body agar tidak tertutup Buy Now button */
+    body {
+        padding-bottom: 60px; /* Sesuaikan tinggi .mobile-buy-now-btn */
+    }
+}
